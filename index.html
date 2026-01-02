@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lukochuri Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .text {
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Typing effect */
+        .typing-text {
+            overflow: hidden;
+            border-right: 3px solid #fff;
+            white-space: nowrap;
+            animation: typing 5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #fff; }
+        }
+
+        /* Simple fade in effect */
+        .fade-text {
+            opacity: 0;
+            animation: fadeIn 3s ease-in forwards;
+            animation-delay: 5.5s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Neon effect */
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #0ff,
+                0 0 30px #0ff,
+                0 0 40px #0ff;
+            animation: neon 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon {
+            from {
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 20px #0ff,
+                    0 0 30px #0ff,
+                    0 0 40px #0ff;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #0ff,
+                    0 0 30px #0ff,
+                    0 0 40px #0ff,
+                    0 0 50px #0ff;
+            }
+        }
+
+        /* Emoji bounce */
+        .emoji {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Button to toggle effects */
+        .toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .text {
+                font-size: 2rem;
+                padding: 0 20px;
+                white-space: normal;
+            }
+            
+            .typing-text {
+                white-space: normal;
+                animation: typing-mobile 5s steps(40, end), blink-caret 0.75s step-end infinite;
+            }
+            
+            @keyframes typing-mobile {
+                from { width: 0 }
+                to { width: 100% }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text" id="mainText"></div>
+    </div>
+    
+    <button class="toggle-btn" id="toggleBtn">Switch Effect</button>
+
+    <script>
+        const text = "Inbox ei ashen, eto lukochuri er ki dorkar 😁😁";
+        const mainText = document.getElementById('mainText');
+        const toggleBtn = document.getElementById('toggleBtn');
+        
+        let currentEffect = 'typing';
+        
+        // Function to display text with typing effect
+        function showTypingEffect() {
+            mainText.className = 'text typing-text';
+            mainText.textContent = text;
+            mainText.style.animation = 'typing 5s steps(40, end), blink-caret 0.75s step-end infinite';
+        }
+        
+        // Function to display text with fade effect
+        function showFadeEffect() {
+            mainText.className = 'text fade-text';
+            mainText.textContent = text;
+            mainText.style.animation = 'fadeIn 3s ease-in forwards';
+        }
+        
+        // Function to display text with neon effect
+        function showNeonEffect() {
+            mainText.className = 'text neon-text';
+            mainText.innerHTML = text.replace(/😁😁/g, '<span class="emoji">😁</span><span class="emoji" style="animation-delay: 0.5s">😁</span>');
+            mainText.style.animation = 'neon 1.5s ease-in-out infinite alternate';
+        }
+        
+        // Initialize with typing effect
+        showTypingEffect();
+        
+        // Toggle between effects
+        toggleBtn.addEventListener('click', function() {
+            switch(currentEffect) {
+                case 'typing':
+                    currentEffect = 'fade';
+                    showFadeEffect();
+                    toggleBtn.textContent = 'Neon Effect';
+                    break;
+                case 'fade':
+                    currentEffect = 'neon';
+                    showNeonEffect();
+                    toggleBtn.textContent = 'Typing Effect';
+                    break;
+                case 'neon':
+                    currentEffect = 'typing';
+                    showTypingEffect();
+                    toggleBtn.textContent = 'Fade Effect';
+                    break;
+            }
+        });
+        
+        // Restart typing animation on click
+        mainText.addEventListener('click', function() {
+            if(currentEffect === 'typing') {
+                mainText.style.animation = 'none';
+                void mainText.offsetWidth; // Trigger reflow
+                showTypingEffect();
+            }
+        });
+    </script>
+</body>
+</html>
